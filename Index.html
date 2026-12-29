@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эволюция Отжиманий — Горизонтальный Кликер</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: rgba(17, 22, 31, 0.9);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --text: #eef3f8;
+      --muted: #9aa7b8;
+      --accent: #38bdf8;
+      --accent-2: #f97316;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Top HUD */
+    .hud {
+      height: 54px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--panel-border);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .stat strong { color: var(--accent); font-size: 13px; }
+    button {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    button:hover { background: rgba(255,255,255,0.16); }
+    button.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-2), #ea580c);
+      border: none;
+      font-weight: 600;
+    }
+    /* Main horizontal stage */
+    .stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    canvas#game {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .bottom-bar {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      backdrop-filter: blur(10px);
+      z-index: 15;
+    }
+    .meter {
+      width: 130px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .meter > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ok), var(--accent-2));
+      transition: width 0.08s linear;
+    }
+    /* Docked Shop Drawer */
+    .shop {
+      width: 350px;
+      max-width: 90vw;
+      height: 100%;
+      background: var(--panel);
+      border-left: 1px solid var(--panel-border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+    .shop.collapsed {
+      width: 0;
+      opacity: 0;
+      pointer-events: none;
+      border-left: none;
+    }
+    .shop-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+    .tabs button { padding: 6px 4px; font-size: 11px; }
+    .mults {
+      display: flex;
+      gap: 6px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+    .shop-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap
